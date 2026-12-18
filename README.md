@@ -9,7 +9,7 @@
 Hold BOOTSEL, drag `PillOS.uf2` onto the Pico, open a serial terminal,
 and your Pico boots into a mini computer: preemptive kernel, interactive
 shell, heartbeat LED, optional OLED dashboard. One port in the
-[PillOS family](https://github.com/jayemabu-spec/PillOS); the kernel/shell
+[PillOS family](https://github.com/fairooz-rubayet/PillOS); the kernel/shell
 core is shared, only the board layer differs. Details:
 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
