@@ -5,7 +5,7 @@
 ![Language: C11](https://img.shields.io/badge/Language-C11-orange.svg)
 ![Kernel: preemptive round-robin](https://img.shields.io/badge/Kernel-preemptive%20round--robin-green.svg)
 
-**PillOS on the Raspberry Pi Pico — bare metal, no pico-sdk.**
+**PillOS on the Raspberry Pi Pico, bare metal, no pico-sdk.**
 Hold BOOTSEL, drag `PillOS.uf2` onto the Pico, open a serial terminal,
 and your Pico boots into a mini computer: preemptive kernel, interactive
 shell, heartbeat LED, optional OLED dashboard. One port in the
@@ -49,7 +49,7 @@ pill>
   bit-banged I2C (GP2/GP3, open-drain pads). No display? Driver probes
   and idles quietly.
 - **Self-contained build:** genuine pico-sdk boot2 vendored under
-  `tools/boot2/` (BSD-3, see its NOTES.md) — assembled and checksummed
+  `tools/boot2/` (BSD-3, see its NOTES.md), assembled and checksummed
   by the build, **no pico-sdk checkout required**. Only
   `arm-none-eabi-gcc` + Python.
 - **Host-tested portable modules** (calc + ring buffer): 52 checks.
@@ -79,7 +79,7 @@ pins, same as MicroPython/Arduino `Serial` defaults.)
 
 1. **Easiest:** download `PillOS.uf2` from the
    [latest GitHub Release](../../releases). Hold **BOOTSEL** while
-   plugging USB, drag the `.uf2` onto `RPI-RP2`, release. Done — it
+   plugging USB, drag the `.uf2` onto `RPI-RP2`, release. Done, it
    reboots straight into PillOS.
 2. **Build it yourself:** `winget install Arm.GnuArmEmbeddedToolchain`
    (Windows) / `apt install gcc-arm-none-eabi` / `brew install --cask gcc-arm-embedded`,
@@ -105,7 +105,7 @@ image for picotool/OpenOCD users (load address `0x10000000`).
 
 All tunables in [`firmware/config.h`](firmware/config.h). UART pins are
 GP0/GP1 in `uart.c`; OLED pins GP2/GP3 in `i2c_bitbang.c`; LED GP25 in
-`board.c`. Core clock 125 MHz (XOSC→PLL) in `board.c` — change the PLL
+`board.c`. Core clock 125 MHz (XOSC→PLL) in `board.c`, change the PLL
 post-dividers there if you want a different speed (UART divisor follows
 `SystemCoreClock` automatically).
 
@@ -137,7 +137,7 @@ docs/ARCHITECTURE.md    how it works + how to extend
 
 ## Limitations (honest list)
 
-- **Core 0 only** — core 1 is never started (PillOS tasks are strictly
+- **Core 0 only**, core 1 is never started (PillOS tasks are strictly
   single-core; nothing here multicore-schedules).
 - W25Q080-class flash boot2 (covers Pico's W25Q16JV too, per upstream);
   exotic flash chips need a different vendored boot2.
@@ -156,4 +156,4 @@ gcc -std=c11 -Wall -Wextra -I firmware tests/host_test.c firmware/calc.c -o host
 
 PillOS itself: MIT (see [LICENSE](LICENSE)). The second-stage bootloader
 under `tools/boot2/` is Copyright (c) 2019-2021 Raspberry Pi (Trading)
-Ltd., BSD-3-Clause, from the pico-sdk — see `tools/boot2/NOTES.md`.
+Ltd., BSD-3-Clause, from the pico-sdk, see `tools/boot2/NOTES.md`.
